@@ -1,0 +1,41 @@
+# =============================================================================
+# Sway — Main Configuration
+# Ported from ~/.config/i3/config. Validate with:
+#   sway --unsupported-gpu -C -c ~/.config/sway/config
+# =============================================================================
+
+# Disable swaynag entirely so the proprietary-NVIDIA warning never pops up.
+# Startup still uses --unsupported-gpu where the session allows it.
+swaynag_command -
+
+# --- Variables (mod = Mod4, same as i3) ---
+set $mod           Mod4
+set $alt           Mod1
+set $Terminal      /usr/bin/kitty
+set $FileManager   /usr/bin/thunar
+set $SCRIPTS_DIR   ~/.config/sway/scripts
+set $WALLPAPER     /home/suckseed/Pictures/Wallpapers/Naughty\ Dog.jpg
+
+# --- Layout & borders ---
+# Disable window title bars. Keep Sway defaults for gaps and smart layout.
+workspace_layout default
+default_border none
+default_floating_border none
+floating_modifier $mod normal
+
+# --- Cursor (from ~/.xprofile, which Sway does not read) ---
+seat * xcursor_theme "Nordzy-cursors-white" 32
+
+# --- Modular includes ---
+include ~/.config/sway/workspaces.conf
+include ~/.config/sway/rules.conf
+include ~/.config/sway/colors.conf
+include ~/.config/sway/autostart.conf
+include ~/.config/sway/bindings.conf
+
+# --- Display: 27" 1440p, native 2560x1440 at 165 Hz ---
+# Output scaling 1.25; linear filter smooths fractional scaling.
+output DP-3 mode 2560x1440@165Hz scale 1.25 scale_filter linear bg $WALLPAPER fill
+
+# X11 apps need xorg-xwayland installed. Sway enables Xwayland lazily by default;
+# do not add x11 backend exports here — keep .profile shared with X11 WMs.
