@@ -90,7 +90,7 @@ If `pulseaudio` or `pipewire-pulse` is already active, do not install the other.
 | `dex` | Optional XDG autostart block in `autostart.conf` |
 | `swayidle` | Idle management |
 | `swaylock` | Screen locking |
-| `otf-font-awesome` | Icons in Waybar's default configuration; not needed by current `waybar/config` |
+| `otf-font-awesome` | Icons in Waybar's default configuration; **not needed** - using Unicode icons from Nerd Font instead |
 
 Optional install:
 
@@ -233,6 +233,7 @@ grim - | wl-copy -t image/png         # clipboard; needs wl-clipboard
 - Waybar theme source: `/home/suckseed/git/waybar-themes/config/V2.1c/`
 - V2.1c `config.jsonc` / `style.css` are adapted for Sway; Omarchy + Hyprland modules are removed; broken Omarchy CSS import is replaced by local colors.
 - Waybar uses the Nord palette, `height=40`, `spacing=6`, `15px` fonts, and highlights the active/focused workspace.
+- **Volume**: `pulseaudio#output` shows `{volume}% {icon}` with Unicode icons (vol-0 to vol-4), tooltip displays volume percentage.
 - Mako source: `mako/config`
 - Mako session config: `~/.config/sway/mako/` (launched explicitly from `autostart.conf`)
 - No `~/.config/waybar` or `~/.config/mako` symlinks are used; Sway sessions use the explicit paths above.

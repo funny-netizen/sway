@@ -98,14 +98,18 @@
   },
 
   "pulseaudio#output": {
-    "format": "{icon}",
-    "tooltip-format": "{icon}  {volume}%",
-    "format-muted": " off",
+    "format": "{volume}% {icon}",
+    "format-muted": "Muted",
     "format-icons": {
       "default": [
-        ""
+        "vol-0",
+        "vol-1",
+        "vol-2",
+        "vol-3",
+        "vol-4"
       ]
     },
+    "tooltip-format": "{icon}  {volume}%",
     "max-volume": 100,
     "scroll-step": 2,
     "smooth-scrolling-threshold": 1,
