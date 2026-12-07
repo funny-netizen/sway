@@ -233,7 +233,8 @@ grim - | wl-copy -t image/png         # clipboard; needs wl-clipboard
 - Waybar theme source: `/home/suckseed/git/waybar-themes/config/V2.1c/`
 - V2.1c `config.jsonc` / `style.css` are adapted for Sway; Omarchy + Hyprland modules are removed; broken Omarchy CSS import is replaced by local colors.
 - Waybar uses the Nord palette, `height=40`, `spacing=6`, `15px` fonts, and highlights the active/focused workspace.
-- **Volume**: `pulseaudio#output` shows `{volume}% {icon}` with Unicode icons (vol-0 to vol-4), tooltip displays volume percentage.
+- **Volume**: `pulseaudio#output` shows `{icon} {volume}%` with Unicode icons (vol-0 to vol-4), tooltip displays volume percentage.
+- **Mic**: `custom/mic` uses `scripts/mic-status.sh`. Shows `no mic` (no device), `mic off` (device suspended), `mic muted`, or `mic X%`. Left-click opens pavucontrol; **right-click toggles source mute only** (not speaker); scroll adjusts mic volume.
 - Mako source: `mako/config`
 - Mako session config: `~/.config/sway/mako/` (launched explicitly from `autostart.conf`)
 - No `~/.config/waybar` or `~/.config/mako` symlinks are used; Sway sessions use the explicit paths above.
