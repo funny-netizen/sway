@@ -1,6 +1,6 @@
-# Sway
+# Sway — Personal Configuration
 
-Sway configuration ported from i3. All Sway-specific source lives in this directory; i3 remains untouched.
+Personal Sway configuration ported from my personal i3 configuration. All Sway-specific source lives in this directory; i3 remains untouched and is used only as a reference.
 
 ## Structure
 
