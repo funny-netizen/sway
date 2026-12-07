@@ -17,8 +17,10 @@ set $SCRIPTS_DIR   ~/.config/sway/scripts
 set $WALLPAPER     /home/suckseed/Pictures/Wallpapers/Naughty\ Dog.jpg
 
 # --- Layout & borders ---
-# Disable window title bars. Keep Sway defaults for gaps and smart layout.
+# Disable window title bars. Add gaps for spacing between windows.
 workspace_layout default
+gaps inner 20
+gaps outer 20
 default_border none
 default_floating_border none
 floating_modifier $mod normal
