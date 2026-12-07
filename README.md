@@ -14,7 +14,7 @@ Sway configuration ported from i3. All Sway-specific source lives in this direct
 ├─ rules.conf          Window rules; app_id + class
 ├─ colors.conf         Dracula border/title colors
 ├─ kitty/              Kitty terminal config + themes
-├─ scripts/            Volume, screenshot, workspace-move scripts
+├─ scripts/            Volume, screenshot, workspace-move, GPU scripts
 ├─ waybar/             Waybar config + style
 └─ mako/               Mako notification config
 ```
@@ -235,6 +235,8 @@ grim - | wl-copy -t image/png         # clipboard; needs wl-clipboard
 - Waybar uses the Nord palette, `height=40`, `spacing=6`, `15px` fonts, and highlights the active/focused workspace.
 - **Volume**: `pulseaudio#output` shows `{icon} {volume}%` with Unicode icons (vol-0 to vol-4), tooltip displays volume percentage.
 - **Mic**: `pulseaudio#input`. Left-click opens **pavucontrol Input Devices** (`pavucontrol -t 4`); **right-click toggles source mic mute only** (not speaker); scroll adjusts mic volume.
+- **GPU**: `custom/gpu-usage` uses `scripts/gpu-usage.sh` (`nvidia-smi utilization.gpu`) and displays `GPU X%`.
+- **VRAM**: `custom/vram-usage` uses `scripts/vram-usage.sh` (`nvidia-smi memory.used,memory.total`) and displays `VRAM X%`.
 - Mako source: `mako/config`
 - Mako session config: `~/.config/sway/mako/` (launched explicitly from `autostart.conf`)
 - No `~/.config/waybar` or `~/.config/mako` symlinks are used; Sway sessions use the explicit paths above.

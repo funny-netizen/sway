@@ -17,6 +17,8 @@
   "modules-right": [
     "cpu",
     "memory",
+    "custom/gpu-usage",
+    "custom/vram-usage",
     "pulseaudio#input",
     "pulseaudio#output",
     "network",
@@ -119,6 +121,22 @@
   "cpu": {
     "interval": 10,
     "format": " {usage}%",
+    "on-click": "btop"
+  },
+
+  "custom/gpu-usage": {
+    "exec": "$HOME/.config/sway/scripts/gpu-usage.sh",
+    "interval": 2,
+    "format": "GPU {}%",
+    "tooltip-format": "NVIDIA GPU utilization",
+    "on-click": "btop"
+  },
+
+  "custom/vram-usage": {
+    "exec": "$HOME/.config/sway/scripts/vram-usage.sh",
+    "interval": 2,
+    "format": "VRAM {}%",
+    "tooltip-format": "NVIDIA VRAM usage percentage",
     "on-click": "btop"
   },
 
