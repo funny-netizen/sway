@@ -17,7 +17,7 @@
   "modules-right": [
     "cpu",
     "memory",
-    "custom/mic",
+    "pulseaudio#input",
     "pulseaudio#output",
     "network",
     "tray"
@@ -77,12 +77,15 @@
     "on-click-right": "mode"
   },
 
-  "custom/mic": {
-    "exec": "$HOME/.config/sway/scripts/mic-status.sh",
-    "interval": 2,
-    "format": "{}",
-    "tooltip-format": "Right-click: toggle mic mute. Scroll: adjust mic volume.",
-    "on-click": "pavucontrol",
+  "pulseaudio#input": {
+    "format-source": "mic",
+    "format-source-muted": "mic muted",
+    "format": "{format_source}",
+    "tooltip-format": "{format_source} {source_volume}%",
+    "scroll-step": 1,
+    "smooth-scrolling-threshold": 1,
+    "max-volume": 100,
+    "on-click": "pavucontrol -t 4",
     "on-click-right": "pamixer -t --source @DEFAULT_SOURCE@",
     "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +1%",
     "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -1%"
