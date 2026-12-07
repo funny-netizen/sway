@@ -19,6 +19,3 @@ kitty/current-theme.conf
 # Backup directories
 /tmp/opencode/*
 
-# Ignore .gitignore.sway (this file itself)
-.gitignore.sway
-

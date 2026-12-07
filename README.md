@@ -1,77 +1,71 @@
 # Sway — Personal Configuration
 
-Personal Sway configuration ported from my personal i3 configuration. All Sway-specific source lives in this directory; i3 remains untouched and is used only as a reference.
+A personal Sway configuration adapted from my i3 setup. Sway-specific files live here; the i3 configuration is used as a reference and remains untouched.
 
 ## Structure
 
 ```text
 .config/sway/
-├─ README.md
-├─ config             Main Sway config
-├─ autostart.conf      Waybar, Mako, polkit agent
-├─ bindings.conf       Keybindings, resize/gaps modes
-├─ workspaces.conf     Workspace names and movement
-├─ rules.conf          Window rules; app_id + class
-├─ colors.conf         Nord border/title colors
-├─ kitty/              Kitty terminal config + themes
-├─ scripts/            Volume, screenshot, workspace-move, GPU scripts
-├─ waybar/             Waybar config + style
-└─ mako/               Mako notification config
+├── README.md
+├── config              Main Sway config
+├── autostart.conf      Waybar, Mako, and polkit agent
+├── bindings.conf       Keybindings and resize/gaps modes
+├── workspaces.conf     Workspace names and movement
+├── rules.conf          Window rules (app_id and class)
+├── colors.conf         Nord border/title colors
+├── kitty/              Kitty config and themes
+├── scripts/            Volume, screenshot, workspace, and GPU scripts
+├── waybar/             Waybar config and style
+└── mako/               Mako notification config
 ```
 
-Shared source directory:
+## Session paths
 
-```text
-~/dotfiles/sway/.config/sway/
-```
-
-Session symlinks:
+The shared source directory is `~/dotfiles/sway/.config/sway/`, linked into the Sway session:
 
 ```text
 ~/.config/sway -> ../dotfiles/sway/.config/sway
 ```
 
-No separate `~/.config/waybar` or `~/.config/mako` symlinks are used; `autostart.conf` points Waybar and Mako at `~/.config/sway/waybar/` and `~/.config/sway/mako/`.
-
-What Sway reads:
-
-```text
-~/.config/sway/config
-```
+Sway reads `~/.config/sway/config`. Waybar and Mako are launched with explicit config paths under `~/.config/sway/waybar/` and `~/.config/sway/mako/`; separate `~/.config/waybar` and `~/.config/mako` symlinks are not used.
 
 ## Dependencies (Arch Linux)
 
-### Required / used by this config
+### Required / used by this configuration
 
 | Package | Used for |
 |---|---|
-| `sway` | Wayland compositor; also provides `swaymsg`, `swaynag`, `swaybar` |
+| `sway` | Wayland compositor; provides `swaymsg`, `swaynag`, and `swaybar` |
 | `swaybg` | Wallpaper |
 | `waybar` | Status bar |
-| `mako` | Notifications; `makoctl` included |
+| `mako` | Notifications; includes `makoctl` |
 | `grim` | Screenshots |
 | `kitty` | Terminal |
 | `thunar` | File manager |
-| `rofi` | Launcher + powermenu; Arch `rofi` provides `rofi-wayland` |
-| `libnotify` | `notify-send`, notification testing, screenshot/volume notifications |
-| `jq` | `scripts/move-window-ws.sh`; `makoctl menu` optional |
+| `rofi` | Launcher and power menu; Arch's package provides `rofi-wayland` |
+| `libnotify` | `notify-send` and notification support |
+| `jq` | Used by `scripts/move-window-ws.sh`; also supports the optional Mako menu |
 | `brightnessctl` | Brightness keybindings |
-| `playerctl` | Media keybindings; also pulled in by `waybar` |
-| `libpulse` | `pactl`, volume scripts |
-| `pipewire-pulse` | PipeWire PulseAudio-compatible server; **or** `pulseaudio`, not both |
-| `mate-polkit` | Polkit agent started in `autostart.conf` |
-| `pamixer` | Mute on right-click for Waybar input/output modules |
-| `btop` | CPU / memory on-click |
-| `pavucontrol` | Audio on-click |
-| `networkmanager` | Network backend for Waybar `network` module |
-| `nm-connection-editor` | Network on-click |
-| `noto-fonts` | Sway bar / Waybar fonts |
-| `ttf-jetbrains-mono-nerd` | Kitty font in `kitty/kitty.conf` |
+| `playerctl` | Media keybindings; also pulled in by Waybar |
+| `libpulse` | Provides `pactl` for volume scripts |
+| `pipewire-pulse` | PipeWire's PulseAudio-compatible server; use this or `pulseaudio`, not both |
+| `mate-polkit` | Authentication agent started by `autostart.conf` |
+| `pamixer` | Mute controls for Waybar audio modules |
+| `btop` | CPU/memory details on click |
+| `pavucontrol` | Audio controls on click |
+| `networkmanager` | Backend for Waybar's network module |
+| `nm-connection-editor` | Network settings on click |
+| `noto-fonts` | Sway and Waybar fonts |
+| `ttf-jetbrains-mono-nerd` | Kitty font |
 
-Install required + common extras:
+Install the required packages and common extras:
 
 ```sh
-sudo pacman -Syu sway swaybg waybar mako grim kitty thunar rofi libnotify jq brightnessctl playerctl libpulse pipewire-pulse mate-polkit pamixer btop pavucontrol networkmanager nm-connection-editor noto-fonts ttf-jetbrains-mono-nerd
+sudo pacman -Syu \
+  sway swaybg waybar mako grim kitty thunar rofi libnotify jq \
+  brightnessctl playerctl libpulse pipewire-pulse mate-polkit pamixer \
+  btop pavucontrol networkmanager nm-connection-editor noto-fonts \
+  ttf-jetbrains-mono-nerd
 ```
 
 If `pulseaudio` or `pipewire-pulse` is already active, do not install the other.
@@ -80,121 +74,117 @@ If `pulseaudio` or `pipewire-pulse` is already active, do not install the other.
 
 | Package | Enables |
 |---|---|
-| `xorg-xwayland` | X11 apps under Xwayland; e.g. X11-only Thunar/lxtask, Flameshot, etc. |
+| `xorg-xwayland` | X11 apps under Xwayland, such as Flameshot or X11-only Thunar/lxtask |
 | `slurp` | Interactive screenshot area selection |
-| `wl-clipboard` | `wl-copy` / `wl-paste`, screenshot-to-clipboard |
-| `xdg-desktop-portal` | Portal base; usually pulled in |
-| `xdg-desktop-portal-wlr` | Screensharing / portal backend for wlroots |
-| `xdg-desktop-portal-gtk` | File picker + GTK portal backend |
-| `lxtask` | Bound to `Ctrl+Alt+Delete`; X11 version needs Xwayland |
+| `wl-clipboard` | `wl-copy` / `wl-paste` and screenshot-to-clipboard |
+| `xdg-desktop-portal` | Portal base; usually installed as a dependency |
+| `xdg-desktop-portal-wlr` | Screen sharing and the wlroots portal backend |
+| `xdg-desktop-portal-gtk` | File picker and GTK portal backend |
+| `lxtask` | `Ctrl+Alt+Delete` task manager; its X11 version needs Xwayland |
 | `dex` | Optional XDG autostart block in `autostart.conf` |
 | `swayidle` | Idle management |
 | `swaylock` | Screen locking |
-| `otf-font-awesome` | Icons in Waybar's default configuration; **not needed** - using Unicode icons from Nerd Font instead |
 
-Optional install:
+Optional package install:
 
 ```sh
-sudo pacman -S slurp wl-clipboard xdg-desktop-portal-wlr xdg-desktop-portal-gtk xorg-xwayland lxtask
+sudo pacman -S slurp wl-clipboard xdg-desktop-portal-wlr \
+  xdg-desktop-portal-gtk xorg-xwayland lxtask
 ```
 
-## Validate / reload
+## Validate and reload
+
+Check the configuration and reload the running session with:
 
 ```sh
 sway --unsupported-gpu -C -c ~/.config/sway/config
 swaymsg reload
 makoctl reload
-
-# Sway keybinding: Super+Shift+r = reload Sway + restart Waybar
 ```
 
-`--unsupported-gpu` is used on this NVIDIA machine. Sway logs that proprietary NVIDIA drivers are unsupported, but it can run with `--unsupported-gpu`. Kernel modeset (`nvidia-drm.modeset=1`) is enabled. Upstream Sway does not support proprietary NVIDIA, so this is best-effort. `swaynag_command -` suppresses Swaynag notifications; a truly quiet startup needs session `Exec=sway --unsupported-gpu`, not only `.profile`.
+`Super+Shift+r` reloads Sway and restarts Waybar.
 
-`.profile` stays shared and unchanged. Sway does not read `.xprofile`. X11-only i3 pieces were not ported: `picom`, `polybar`, `dunst`, `feh`, `i3-msg`, i3 theme-switcher.
+This machine uses proprietary NVIDIA drivers, so startup uses `--unsupported-gpu`; Sway may still warn, and operation is best-effort. Kernel modesetting (`nvidia-drm.modeset=1`) is enabled. `swaynag_command -` suppresses Swaynag notifications. For a quiet startup, the session entry must launch `sway --unsupported-gpu`; setting it only in `.profile` is not sufficient.
+
+`.profile` remains shared and unchanged. Sway does not read `.xprofile`. X11-only i3 components were not ported: `picom`, `polybar`, `dunst`, `feh`, `i3-msg`, and the i3 theme switcher.
 
 ## Keybindings
 
-`$mod` = **Super** (`Mod4`), `$alt` = **Alt** (`Mod1`).
+`$mod` is **Super** (`Mod4`); `$alt` is **Alt** (`Mod1`).
 
 ### Basics
 
 | Binding | Action |
 |---|---|
-| `Super+Return` | Kitty terminal |
-| `Super+e` | Thunar |
-| `Super+q` | Kill focused window |
-| `Super+Shift+q` | Kill focused window (alternative) |
+| `Super+Return` | Open Kitty |
+| `Super+e` | Open Thunar |
+| `Super+q` / `Super+Shift+q` | Kill the focused window |
 | `Super+Shift+x` | Exit Sway |
-| `Super+d` | Rofi launcher |
-| `Super+Shift+e` | Rofi powermenu |
+| `Super+d` | Open Rofi launcher |
+| `Super+Shift+e` | Open Rofi power menu |
 | `Super+Shift+c` | Reload Sway config |
-| `Super+Shift+r` | Reload Sway + restart Waybar |
-| `Ctrl+Alt+Delete` | `lxtask` (X11 task manager) |
-| `Super+Shift+t` | Not bound; i3 theme-switcher was not ported |
+| `Super+Shift+r` | Reload Sway and restart Waybar |
+| `Ctrl+Alt+Delete` | Open `lxtask` (X11 task manager) |
 
-### Focus & move windows
+### Focus and move windows
 
 | Binding | Action |
 |---|---|
 | `Super+Left/Down/Up/Right` | Focus left/down/up/right |
-| `Super+Shift+Left/Down/Up/Right` | Move window left/down/up/right |
-| `Super+a` | Focus parent container |
+| `Super+Shift+Left/Down/Up/Right` | Move the window left/down/up/right |
+| `Super+a` | Focus the parent container |
 | `Super+space` | Toggle floating |
-| `Super+Shift+space` | Toggle focus between tiled + floating |
-| `Super+Shift+minus` | Move window to scratchpad |
-| `Super+minus` | Show scratchpad |
-| `Super+left mouse` | Drag floating window |
-| `Super+right mouse` | Resize floating window |
+| `Super+Shift+space` | Toggle focus between tiled and floating windows |
+| `Super+Shift+minus` | Move the window to the scratchpad |
+| `Super+minus` | Show the scratchpad |
+| `Super+left mouse` | Drag a floating window |
+| `Super+right mouse` | Resize a floating window |
 
 ### Layout
 
 | Binding | Action |
 |---|---|
-| `Super+b` | Split horizontal |
-| `Super+v` | Split vertical |
+| `Super+b` | Split horizontally |
+| `Super+v` | Split vertically |
 | `Super+f` | Toggle fullscreen |
 | `Super+Control+1` | Stacking layout |
 | `Super+Control+2` | Tabbed layout |
 | `Super+Control+3` | Toggle split layout |
 | `Super+r` | Enter resize mode |
-| `Super+r`, then `Left/Down/Up/Right` | Resize |
+| `Super+r`, then an arrow key | Resize the focused window |
 | `Super+r`, then `Return` / `Escape` | Leave resize mode |
 
 ### Workspaces
 
-Workspaces `1`–`10` are named `1:一`, `2:二`, `3:三`, `4:四`, `5:五`, `6:六`, `7:七`, `8:八`, `9:九`, `10:十`.
+Workspaces `1`–`10` are named `1:一`, `2:二`, `3:三`, `4:四`, `5:五`, `6:六`, `7:七`, `8:八`, `9:九`, and `10:十`.
 
 | Binding | Action |
 |---|---|
-| `Super+1…9`, `Super+0` | Switch to workspace `1`…`10` |
-| `Super+Shift+1…9`, `Super+Shift+0` | Move window to workspace `1`…`10`, then follow |
+| `Super+1…9` / `Super+0` | Switch to workspace `1`…`10` |
+| `Super+Shift+1…9` / `Super+Shift+0` | Move the window to workspace `1`…`10`, then follow it |
 | `Super+Ctrl+Left/Right` | Previous / next workspace |
-| `Super+Alt+Left` | Move focused window to previous workspace in circular `1`…`10`, then follow |
-| `Super+Alt+Right` | Move focused window to next workspace in circular `1`…`10`, then follow |
+| `Super+Alt+Left/Right` | Move the focused window to the previous / next workspace in the circular `1`–`10` sequence, then follow it |
 
 ### Gaps mode
 
+`Super+Shift+g` enters gaps mode. Press `o` for outer gaps or `i` for inner gaps; `Return` or `Escape` exits the mode.
+
+| Keys after selecting `o` or `i` | Action |
+|---|---|
+| `+` / `-` / `0` | Increase / decrease by 5 / reset gaps on the current workspace |
+| `Shift+plus` / `Shift+minus` / `Shift+0` | Increase / decrease by 5 / reset gaps on all workspaces |
+
+### Multimedia and screenshots
+
 | Binding | Action |
 |---|---|
-| `Super+Shift+g` | Enter gaps mode; `Return` / `Escape` exits |
-| `Super+Shift+g`, `o`, then `+` / `-` / `0` | Outer gaps current workspace + / - / reset |
-| `Super+Shift+g`, `o`, then `Shift++` / `Shift+-` / `Shift+0` | Outer gaps all workspaces + / - / reset |
-| `Super+Shift+g`, `i`, then `+` / `-` / `0` | Inner gaps current workspace + / - / reset |
-| `Super+Shift+g`, `i`, then `Shift++` / `Shift+-` / `Shift+0` | Inner gaps all workspaces + / - / reset |
-
-### Multimedia & screenshot
-
-| Binding | Action |
-|---|---|
-| `XF86AudioRaiseVolume` | Volume up + notification |
-| `XF86AudioLowerVolume` | Volume down + notification |
-| `XF86AudioMute` | Toggle mute + notification |
+| `XF86AudioRaiseVolume` | Volume up and notify |
+| `XF86AudioLowerVolume` | Volume down and notify |
+| `XF86AudioMute` | Toggle mute and notify |
 | `XF86AudioPlay` | Play / pause |
-| `XF86AudioNext` | Next track |
-| `XF86AudioPrev` | Previous track |
-| `XF86MonBrightnessUp` | Brightness +5% |
-| `XF86MonBrightnessDown` | Brightness -5% |
-| `Print` | Fullscreen screenshot with `grim`; saves timestamped PNG in `~/Pictures/Screenshots/`, then notification |
+| `XF86AudioNext` / `XF86AudioPrev` | Next / previous track |
+| `XF86MonBrightnessUp` / `XF86MonBrightnessDown` | Adjust brightness by 5% |
+| `Print` | Save a timestamped fullscreen PNG in `~/Pictures/Screenshots/` and notify |
 
 ### Mako commands
 
@@ -209,42 +199,39 @@ makoctl reload
 makoctl mode
 ```
 
-Test notification:
+Send a test notification:
 
 ```sh
-notify-send -a test "Sway" "Mako berjalan"
+notify-send -a test "Sway" "Mako is working"
 ```
 
 ### Optional Grim commands
 
 ```sh
-grim shot.png                         # full screen
-grim -o DP-3 shot.png                 # one output
-grim -g "0,0 800x600" shot.png        # area
-grim -c shot.png                      # include cursor
-grim -g "$(slurp)" shot.png           # interactive area; needs slurp
-grim - | wl-copy -t image/png         # clipboard; needs wl-clipboard
+grim shot.png                         # Full screen
+grim -o DP-3 shot.png                 # One output
+grim -g "0,0 800x600" shot.png        # Area
+grim -c shot.png                      # Include cursor
+grim -g "$(slurp)" shot.png           # Interactive area; requires slurp
+grim - | wl-copy -t image/png         # Clipboard; requires wl-clipboard
 ```
 
-## Waybar / Mako config
+## Waybar and Mako
 
-- Waybar source: `waybar/config`, `waybar/style.css`
-- Waybar session config: `~/.config/sway/waybar/` (launched explicitly from `autostart.conf`)
-- Waybar theme source: `/home/suckseed/git/waybar-themes/config/V2.1c/`
-- V2.1c `config.jsonc` / `style.css` are adapted for Sway; Omarchy + Hyprland modules are removed; broken Omarchy CSS import is replaced by local colors.
-- Waybar uses the Nord palette, `height=40`, `spacing=6`, `15px` fonts, and highlights the active/focused workspace.
-- **Volume**: `pulseaudio#output` shows `{icon} {volume}%` with Unicode icons (vol-0 to vol-4), tooltip displays volume percentage.
-- **Mic**: `pulseaudio#input`. Left-click opens **pavucontrol Input Devices** (`pavucontrol -t 4`); **right-click toggles source mic mute only** (not speaker); scroll adjusts mic volume.
-- **GPU**: `custom/gpu-usage` uses `scripts/gpu-usage.sh` (`nvidia-smi utilization.gpu`) and displays `GPU X%`.
-- **VRAM**: `custom/vram-usage` uses `scripts/vram-usage.sh` (`nvidia-smi memory.used,memory.total`) and displays `VRAM X%`.
-- Mako source: `mako/config`
-- Mako session config: `~/.config/sway/mako/` (launched explicitly from `autostart.conf`)
-- No `~/.config/waybar` or `~/.config/mako` symlinks are used; Sway sessions use the explicit paths above.
+- Waybar files: `waybar/config` and `waybar/style.css`; session paths are under `~/.config/sway/waybar/` and are set in `autostart.conf`.
+- The Waybar theme is based on `/home/suckseed/git/waybar-themes/config/V2.1c/`. Its `config.jsonc` and `style.css` are adapted for Sway: Omarchy/Hyprland modules are removed and the broken Omarchy CSS import is replaced with local colors.
+- Waybar uses the Nord palette, `height=40`, `spacing=6`, and 15px fonts; the active workspace is highlighted.
+- **Volume:** `pulseaudio#output` shows an icon and volume percentage; the tooltip shows the percentage.
+- **Mic:** `pulseaudio#input`. Left-click opens pavucontrol's Input Devices (`pavucontrol -t 4`); right-click toggles source-mic mute only; scrolling adjusts mic volume.
+- **GPU:** `custom/gpu-usage` runs `scripts/gpu-usage.sh` (`nvidia-smi utilization.gpu`) and displays `GPU X%`.
+- **VRAM:** `custom/vram-usage` runs `scripts/vram-usage.sh` (`nvidia-smi memory.used,memory.total`) and displays `VRAM X%`.
+- Mako config: `mako/config`; the session loads it from `~/.config/sway/mako/`.
 
 ## Notes
 
-- Output is pinned to `DP-3` at native `2560x1440@165Hz`, `scale 1.25`, `scale_filter linear`. Use `scale 1` for sharpest Xwayland, `1.5` for much larger UI, or `180Hz` if preferred.
-- Window title bars are disabled via `default_border none` and `default_floating_border none`; gaps and smart layout keep Sway defaults. Output scaling remains `1.25`.
-- `$mod+Return` uses `~/.config/sway/kitty/kitty.conf`.
-- If `rofi` fails, replace `$mod+d` / `$mod+Shift+e` with a Wayland-native launcher.
-- `xorg-xwayland` is not installed in this environment; X11 apps need it.
+- Output is pinned to `DP-3` at `2560x1440@165Hz`, scale `1.25`, with `scale_filter linear`. Use scale `1` for the sharpest Xwayland rendering, `1.5` for a larger UI, or `180Hz` if preferred.
+- Inner gaps are `6` and outer gaps are `3`; title bars are disabled with `default_border none` and `default_floating_border none`. Output scale is `1.25`.
+- `Super+Return` launches Kitty with `~/.config/sway/kitty/kitty.conf`.
+- If Rofi fails, replace the `Super+d` / `Super+Shift+e` bindings with a Wayland-native launcher.
+- `xorg-xwayland` is not installed in this environment; X11 apps require it.
+- `Super+Shift+t` is not bound; the i3 theme switcher was not ported because it calls `i3-msg` and Polybar.
