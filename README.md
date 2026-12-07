@@ -12,7 +12,7 @@ Personal Sway configuration ported from my personal i3 configuration. All Sway-s
 ├─ bindings.conf       Keybindings, resize/gaps modes
 ├─ workspaces.conf     Workspace names and movement
 ├─ rules.conf          Window rules; app_id + class
-├─ colors.conf         Dracula border/title colors
+├─ colors.conf         Nord border/title colors
 ├─ kitty/              Kitty terminal config + themes
 ├─ scripts/            Volume, screenshot, workspace-move, GPU scripts
 ├─ waybar/             Waybar config + style

@@ -1,9 +1,10 @@
-font=Noto Sans 10
-background-color=#282a36
-text-color=#f8f8f2
-border-size=1
-border-color=#bd93f9
-border-radius=6
+font=JetBrainsMono Nerd Font 13
+background-color=#2e3440C7
+text-color=#eceff4
+border-size=2
+border-color=#434c5e
+border-radius=4
 padding=8
+margin=4
 width=340
 icons=1
