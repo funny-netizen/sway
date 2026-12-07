@@ -1,0 +1,24 @@
+# Sway config files
+*.bak
+*.swp
+*~
+
+# Waybar backups
+pre-*.css
+pre-*.jsonc
+
+# Kitty terminal
+kitty/current-theme.conf
+
+# Temporary files
+*.tmp
+*.log
+*.out
+*.err
+
+# Backup directories
+/tmp/opencode/*
+
+# Ignore .gitignore.sway (this file itself)
+.gitignore.sway
+
