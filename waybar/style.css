@@ -1,11 +1,12 @@
 /* V2.1c adapted to Sway — Nord palette, local colors. */
 
 @define-color bg #2e3440;
+@define-color bg-alpha rgba(46, 52, 64, 0.78);
 @define-color fg #d8dee9;
 @define-color fg2 #eceff4;
-@define-color border-active #4c566a;
-@define-color border-inactive #3b4252;
-@define-color border-inactive2 #434c5e;
+@define-color border-active #88c0d0;
+@define-color border-inactive #434c5e;
+@define-color border-inactive2 #4c566a;
 @define-color active #88c0d0;
 @define-color urgent #bf616a;
 
@@ -31,15 +32,15 @@
 
 .modules-center {
   min-width: 12px;
-  margin: 2px 2px 2px 2px;
-  padding: 0px 4px;
-  color: @fg;
-  background-color: @bg;
+  margin: 2px 4px;
+  padding: 0px 10px;
+  color: @fg2;
+  background-color: @bg-alpha;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 1);
   border-radius: 4px;
-  border: 2px solid @border-active;
-  font-weight: 700;
-  font-size: 11px;
+  border: 2px solid @border-inactive;
+  font-weight: 400;
+  font-size: 13px;
 }
 
 .modules-right {
@@ -48,45 +49,50 @@
 
 #workspaces {
   padding: 0 8px;
-  margin: 2px 2px 2px 2px;
+  margin: 2px 4px;
   border-radius: 4px;
-  border: 2px solid @border-active;
-  color: @fg;
-  background-color: @border-inactive2;
+  border: 2px solid @border-inactive;
+  color: @fg2;
+  background-color: @bg-alpha;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 1);
 }
 
 #workspaces button {
   all: initial;
-  padding: 0 4px;
-  margin: 0 6px;
-  opacity: 1;
-  color: @border-active;
-  font-size: 12px;
+  padding: 0 8px;
+  margin: 0 4px;
+  opacity: 1.0;
+  color: @fg2;
+  background-color: transparent;
+  font-family: 'JetBrainsMono Nerd Font', monospace;
+  font-size: 14px;
+  min-width: 24px;
 }
 
 #workspaces button.active {
-    color: @fg2;
+    color: #2e3440;
+    background-color: @active;
     opacity: 1.0;
-    padding: 0 4px;
-    margin: 0 6px;
-    font-size: 12px;
+    padding: 0 8px;
+    margin: 0 4px;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 #workspaces button.empty {
-  opacity: 0.5;
-  font-size: 12px;
-  padding: 0 4px;
-  margin: 0 6px;
+  opacity: 0.75;
+  font-size: 14px;
+  padding: 0 8px;
+  margin: 0 4px;
   color: @fg;
 }
 
 #workspaces button.empty.active {
- font-size: 12px;
- color: @fg2;
+ font-size: 14px;
+ color: #2e3440;
  opacity: 1.0;
- padding: 0 4px;
- margin: 0 6px;
+ padding: 0 8px;
+ margin: 0 4px;
 }
 
 
@@ -112,15 +118,15 @@
 #custom-colorpicker,
 #custom-updatespacman {
   min-width: 12px;
-  margin: 2px 2px 2px 2px;
-  padding: 0px 18px;
-  color: @fg;
-  background-color: @bg;
+  margin: 2px 4px;
+  padding: 0px 10px;
+  color: @fg2;
+  background-color: @bg-alpha;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 1);
   border-radius: 4px;
-  border: 2px solid @border-active;
-  font-weight: 700;
-  font-size: 11px;
+  border: 2px solid @border-inactive;
+  font-weight: 400;
+  font-size: 13px;
 }
 
 tooltip {
@@ -128,17 +134,30 @@ tooltip {
 }
 
 #tray {
-    background-color: @bg;
-    color: @fg;
+    background-color: @bg-alpha;
+    color: @fg2;
+    min-height: 36px;
+    padding: 0 8px;
+    margin: 2px 4px;
+    border-radius: 4px;
+    border: 2px solid @border-inactive;
+}
+
+#tray > widget {
+    padding: 2px;
+}
+
+#tray widget > image {
+    -gtk-icon-effect: none;
 }
 
 #tray > .passive {
-    -gtk-icon-effect: dim;
+    opacity: 1.0;
 }
 
 #tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    background-color: @bg;
+    background-color: rgba(191, 97, 106, 0.35);
+    border-radius: 4px;
 }
 
 .hidden {
@@ -274,17 +293,6 @@ animation: repeat;
 }
 
 /* --- Sway readability overrides (Nord palette) --- */
-.modules-center {
-  font-size: 15px;
-}
-
-#workspaces button,
-#workspaces button.active,
-#workspaces button.empty,
-#workspaces button.empty.active {
-  font-size: 15px;
-  padding: 0 10px;
-}
 
 #workspaces button.focused,
 #workspaces button.focused.active {
@@ -322,7 +330,7 @@ animation: repeat;
 #custom-voxtype,
 #custom-idle-indicator,
 #custom-notification-silencing-indicator {
-  font-size: 15px;
+  font-size: 13px;
 }
 
 tooltip {

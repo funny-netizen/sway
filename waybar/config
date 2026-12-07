@@ -27,10 +27,11 @@
 
   "sway/workspaces": {
     "on-click": "activate",
+    "on-scroll-up": "workspaces prev",
+    "on-scroll-down": "workspaces next",
     "cursor": true,
     "format": "{name}",
-    "all-outputs": false,
-    "disable-scroll": true
+    "all-outputs": false
   },
 
   "idle_inhibitor": {
@@ -160,9 +161,12 @@
   },
 
   "tray": {
-    "icon-size": 11,
-    "spacing": 5,
+    "icon-size": 18,
+    "spacing": 8,
     "cursor": true,
-    "show-passive-items": true
+    "show-passive-items": true,
+    "icons": {
+      "mate-polkit": "dialog-password-symbolic"
+    }
   }
 }
