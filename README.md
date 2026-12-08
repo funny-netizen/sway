@@ -118,8 +118,8 @@ This machine uses proprietary NVIDIA drivers, so startup uses `--unsupported-gpu
 |---|---|
 | `Super+Return` | Open Kitty |
 | `Super+e` | Open Thunar |
-| `Super+q` / `Super+Shift+q` | Kill the focused window |
-| `Super+Shift+x` | Exit Sway |
+| `Super+q` | Kill the focused window |
+| `Super+Shift+q` | Exit Sway (works even when an app grabs the keyboard) |
 | `Super+d` | Open Rofi launcher |
 | `Super+Shift+e` | Open Rofi power menu |
 | `Super+Shift+c` | Reload Sway config |
@@ -184,7 +184,8 @@ Workspaces `1`–`10` are named `1:一`, `2:二`, `3:三`, `4:四`, `5:五`, `6:
 | `XF86AudioPlay` | Play / pause |
 | `XF86AudioNext` / `XF86AudioPrev` | Next / previous track |
 | `XF86MonBrightnessUp` / `XF86MonBrightnessDown` | Adjust brightness by 5% |
-| `Print` | Save a timestamped fullscreen PNG in `~/Pictures/Screenshots/` and notify |
+| `Print` | Select an area with `slurp`; save a timestamped PNG in `~/Pictures/Screenshots/` and notify |
+| `Super+Print` | Save a timestamped fullscreen PNG in `~/Pictures/Screenshots/` and notify |
 
 ### Mako commands
 
